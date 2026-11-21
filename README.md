@@ -1,1 +1,2 @@
-# germany-rent-prediction
+# Germany Rent Prediction
+Almaniyada kirayə mənzilin qiymətini xüsusiyyətlərinə görə proqnozlaşdırmaq.
