@@ -67,13 +67,14 @@ Nəticə (3 seed, MAE, avro ilə):
 - Validation: 91.0 ± 0.7
 - Test: 91.9 ± 0.9
 
-Test seti bütün qərarlar verildikdən sonra yalnız bir dəfə açıldı. Test val-dan 0.9 € yüksəkdir. Bu gözlənilir, çünki bütün seçimlər (sütunlar, model) val-a baxaraq edilib, yəni val bir az xoşagələndir. Fərq həm də seed yayılması səviyyəsindədir, yəni real fərq olduğuna sübut yoxdur.
+Test seti bütün qərarlar verildikdən sonra yalnız bir dəfə açıldı. Test val-dan 0.9 € yüksəkdir. Ehtimal olunan izah: bütün seçimlər (sütunlar, model) val-a baxaraq edilib, yəni val bir az xoşagələndir. Fərq həm də seed yayılması səviyyəsindədir, yəni real fərq olduğuna sübut yoxdur.
 
 ## 9. Hüdudlar
 - **Dataset Almaniyanı tam əks etdirmir:** bu, ImmobilienScout24 elanlarıdır. Bəzi əyalətlərin (məsələn NRW, Sachsen) payı bütün ölkəninkindən fərqli ola bilər.
 - **Test tam yeni dövr deyil:** train, val və test eyni 4 snapshot-dan gəlir (2018–2020). Qrup üzrə bölgü eyni mənzilin təkrarlanmasının qarşısını alır, amma modelin gələcək bazarda necə işləyəcəyini göstərmir. Zaman bölgüsü (Sep18–Oct19 train, Feb20 test) hələ sınanmayıb.
 - **Hədəfdə hələ səhvlər qala bilər:** 227 aşkar səhv sətir silindi, amma qalan səhvlərin sayı məlum deyil.
-- **Elan qiymətləri:** `baseRent` elanda yazılan qiymətdir, real bağlanmış kirayə deyil.
+- **Elan qiymətləri:** data Immoscout24-dən yığılmış kirayə elanlarından ibarətdir. Ona görə `baseRent` elanda yazılan istənilən qiymətdir, bağlanmış (imzalanmış) kirayə deyil.
+- **Snapshot tarixləri:** Kaggle təsvirində üç yığma tarixi yazılıb (2018-09, 2019-05, 2019-10), amma faylda dörd tarix var (əlavə olaraq 2020-02). Səbəbi sənədləşdirilməyib, ona görə datanın özünə əsaslanıram.
 
 - ## 10. Repo strukturu
 - `01_exploration.ipynb`: araşdırma və təcrübələr (data yoxlamaları, təmizləmə qərarları, baseline-lar, model müqayisəsi). 3, 4 və 7-ci bölmələrdəki rəqəmlərin mənbəyi.
