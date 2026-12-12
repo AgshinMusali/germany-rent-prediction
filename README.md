@@ -1,6 +1,4 @@
 # Germany Rent Prediction
-Almaniyada kirayə mənzilin qiymətini xüsusiyyətlərinə görə proqnozlaşdırmaq.
-# Germany Rent Prediction
 
 [Azərbaycan dilində oxu](README_az.md)
 
@@ -69,14 +67,14 @@ Result (3 seeds, MAE in euros):
 - Validation: 91.0 ± 0.7
 - Test: 91.9 ± 0.9
 
-The test set was opened only once, after all decisions were made. The test error is 0.9 € higher than validation. This is expected, because all choices (columns, model) were made by looking at the validation set, so validation is slightly optimistic. The difference is also within the seed spread, so there is no evidence that it is a real difference.
+The test set was opened only once, after all decisions were made. The test error is 0.9 € higher than validation. A likely explanation: all choices (columns, model) were made by looking at the validation set, so validation is slightly optimistic. The difference is also within the seed spread, so there is no evidence that it is a real difference.
 
 ## 9. Limitations
 - **The dataset does not fully represent Germany:** it contains ImmobilienScout24 listings. The share of some states (e.g. NRW, Saxony) may differ from their share in the whole country.
 - **The test set is not a fully new period:** train, validation and test come from the same 4 snapshots (2018–2020). The group split prevents the same apartment from appearing twice, but it does not show how the model would perform on a future market. A time-based split (Sep18–Oct19 train, Feb20 test) has not been tested yet.
 - **The target may still contain errors:** 227 clearly wrong rows were removed, but the number of remaining errors is unknown.
-- **Listing prices:** `baseRent` is the asking price in the listing, not an actual signed rent.
-
+- **Listing prices:** the data consists of rental listings scraped from Immoscout24, so baseRent is the asking price stated in the listing, not a confirmed signed rent.
+- Snapshot dates: the Kaggle description mentions three scraping dates (Sep 2018, May 2019, Oct 2019), but the file contains four (additionally Feb 2020). The reason is not documented, so I rely on the data itself.
 - ## 10. Repository structure
 - `01_exploration.ipynb`: exploration and experiments (data checks, cleaning decisions, baselines, model comparison). Source of the numbers in sections 3, 4 and 7.
 - `02_final_pipeline.ipynb`: clean pipeline from raw data to the final result (split, cleaning, features, HistGradientBoosting, 3-seed validation and test). Runs top to bottom. Source of the numbers in section 8.
