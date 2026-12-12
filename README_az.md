@@ -74,3 +74,9 @@ Test seti bütün qərarlar verildikdən sonra yalnız bir dəfə açıldı. Tes
 - **Test tam yeni dövr deyil:** train, val və test eyni 4 snapshot-dan gəlir (2018–2020). Qrup üzrə bölgü eyni mənzilin təkrarlanmasının qarşısını alır, amma modelin gələcək bazarda necə işləyəcəyini göstərmir. Zaman bölgüsü (Sep18–Oct19 train, Feb20 test) hələ sınanmayıb.
 - **Hədəfdə hələ səhvlər qala bilər:** 227 aşkar səhv sətir silindi, amma qalan səhvlərin sayı məlum deyil.
 - **Elan qiymətləri:** `baseRent` elanda yazılan qiymətdir, real bağlanmış kirayə deyil.
+
+- ## 10. Repo strukturu
+- `01_exploration.ipynb`: araşdırma və təcrübələr (data yoxlamaları, təmizləmə qərarları, baseline-lar, model müqayisəsi). 3, 4 və 7-ci bölmələrdəki rəqəmlərin mənbəyi.
+- `02_final_pipeline.ipynb`: xam datadan yekun nəticəyə qədər təmiz pipeline (bölgü, təmizləmə, sütunlar, HistGradientBoosting, 3 seed ilə val və test). Yuxarıdan aşağı işləyir. 8-ci bölmədəki rəqəmlərin mənbəyi.
+
+Dataset (`immo_data.csv`, 274 MB) repo-ya daxil deyil. Kaggle-dan ("Apartment rental offers in Germany") yüklə və Colab-da işlətmək üçün Google Drive-da `/content/drive/MyDrive/immo_data.csv` yoluna qoy.
