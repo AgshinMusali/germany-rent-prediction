@@ -76,3 +76,9 @@ The test set was opened only once, after all decisions were made. The test error
 - **The test set is not a fully new period:** train, validation and test come from the same 4 snapshots (2018–2020). The group split prevents the same apartment from appearing twice, but it does not show how the model would perform on a future market. A time-based split (Sep18–Oct19 train, Feb20 test) has not been tested yet.
 - **The target may still contain errors:** 227 clearly wrong rows were removed, but the number of remaining errors is unknown.
 - **Listing prices:** `baseRent` is the asking price in the listing, not an actual signed rent.
+
+- ## 10. Repository structure
+- `01_exploration.ipynb`: exploration and experiments (data checks, cleaning decisions, baselines, model comparison). Source of the numbers in sections 3, 4 and 7.
+- `02_final_pipeline.ipynb`: clean pipeline from raw data to the final result (split, cleaning, features, HistGradientBoosting, 3-seed validation and test). Runs top to bottom. Source of the numbers in section 8.
+
+The dataset (`immo_data.csv`, 274 MB) is not included. Download it from Kaggle ("Apartment rental offers in Germany") and place it in Google Drive at `/content/drive/MyDrive/immo_data.csv` to run the notebooks in Colab.
